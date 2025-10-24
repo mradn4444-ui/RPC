@@ -1,0 +1,21 @@
+import { Client, GatewayIntentBits } from "discord.js";
+import dotenv from "dotenv";
+
+dotenv.config();
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once("ready", () => {
+  console.log(`✅ Connecté en tant que ${client.user.tag}`);
+  client.user.setPresence({
+    activities: [
+      {
+        name: "Live on Twitch 🎥",
+        type: 0, // 0 = Playing | 1 = Streaming | 2 = Listening | 3 = Watching
+        url: "https://twitch.tv/ton_twitch" // facultatif, juste si tu mets type 1
+      },
+    ],
+    status: "online", // "idle", "dnd", "invisible", "online"
+  });
+});
+
+client.login(process.env.TOKEN);
